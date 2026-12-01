@@ -1,16 +1,23 @@
 # Shivasha TV Serials
 
-A mobile-first serial discovery app for Hindi, English, Indian regional languages and international mother tongues.
+A worldwide TV-series discovery app for shows across countries, cultures and languages.
 
-## Current MVP
-- Responsive React + Vite interface
-- Search, country/language/genre filters
-- Saved serials (in-memory for this demo)
-- Official-source discovery links
-- Android debug APK build using GitHub Actions
+## Global catalogue
+- Live search across the TVmaze show database.
+- Browse the paginated worldwide show index (250 entries per page).
+- Filter the currently loaded catalogue by language, country/network and genre.
+- Open show details, synopsis and episode metadata.
+- Save favourites locally on the device.
+- Open the listed official website or the TVmaze show page where available.
+- Android debug APK build through GitHub Actions.
 
-## Important content and rights policy
-This project is a discovery interface, not a library of copied television episodes. It does not scrape piracy sites, rehost copyrighted programmes, bypass subscriptions, or promise that every country/channel has a free stream. The initial catalogue uses official-source search destinations; verify broadcaster/channel ownership before viewing. Add direct playback only for streams and embeds that the rights holder explicitly authorizes. Downloads must be implemented only where the distributor grants download rights.
+## Data source and attribution
+Show metadata and episode lists are retrieved from the public [TVmaze API](https://www.tvmaze.com/api). TVmaze data is licensed under **CC BY-SA**. The app links back to TVmaze and must preserve the applicable attribution and ShareAlike obligations for reused TVmaze data. Images are loaded from the image URLs supplied by TVmaze.
+
+The catalogue is not a complete census of every television serial ever made. Coverage depends on titles listed in TVmaze and can be expanded with additional verified regional databases and broadcaster partnerships.
+
+## Viewing and copyright policy
+This is a discovery and metadata app, not a library of copied television episodes. It does not scrape piracy sites, rehost copyrighted programmes, bypass subscriptions, or promise that every country/channel has a free stream. Direct playback and downloads may be added only where the broadcaster or rights holder explicitly authorizes them. A listed official site may have territory restrictions or require a subscription.
 
 ## Run locally
 ```bash
@@ -19,15 +26,15 @@ npm run dev
 ```
 
 ## Android APK
-Open **Actions → Build Android APK → Run workflow**. When the workflow succeeds, download the `shivasha-tv-serials-debug-apk` artifact and install the APK. Android may ask you to allow installation from the browser/file manager.
+Open **Actions → Build Android APK → Run workflow**. When the workflow succeeds, download the `shivasha-tv-serials-debug-apk` artifact and install the APK.
 
 ## Roadmap
-- Persistent favourites and watch history
-- Admin-managed verified broadcaster catalogue
-- Official episode feeds and licensed player integrations
-- Complete locale names, RTL support and language-specific search
-- Rights metadata and per-title availability by territory
-- Signed release APK/AAB after release signing credentials are configured
+- Add more verified regional and national catalogue sources.
+- Improve title search with alternate scripts and transliteration.
+- Persistent watch history and richer saved-show details.
+- Admin-managed verified broadcaster directory.
+- Licensed episode playback integrations and territory-aware availability.
+- Signed release APK/AAB after release signing credentials are configured.
 
 ## Disclaimer
-Availability, language, territory restrictions and playback are controlled by the relevant broadcaster or rights holder. This app does not grant viewing rights.
+Availability, language, territory restrictions and playback are controlled by the relevant broadcaster or rights holder. Shivasha does not grant viewing rights.
