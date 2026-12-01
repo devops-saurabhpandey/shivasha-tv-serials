@@ -24,6 +24,8 @@ export default function App() {
   const [episodes,setEpisodes] = useState([]);
   const [episodesLoading,setEpisodesLoading] = useState(false);
   const [retryCount,setRetryCount] = useState(0);
+  const [ftaPlayerOpen,setFtaPlayerOpen] = useState(false);
+  const [ftaCategory,setFtaCategory] = useState('All channels');
 
   useEffect(()=>{ try{localStorage.setItem('shivasha-tv-saved',JSON.stringify(saved))}catch{} },[saved]);
   useEffect(()=>{
@@ -95,12 +97,39 @@ export default function App() {
     <div className="search"><Search size={19}/><input value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}} placeholder="Search any serial, country or show title..."/><kbd>GLOBAL</kbd></div>
     <nav className="tabs">{['Explore','India','Saved'].map(t=><button className={(t==='India'?indiaMode:!indiaMode&&tab===t)?'active':''} onClick={()=>{setIndiaMode(t==='India');setTab(t==='India'?'Explore':t);setPage(0);setQuery('');setCountry('All countries')}} key={t}>{t==='Explore'?<Film size={16}/>:t==='India'?<span>🇮🇳</span>:<Bookmark size={16}/>} {t}</button>)}</nav>
     <section className="fta-live">
-      <div className="section-head"><div><small>FREE-TO-AIR • OFFICIAL SOURCES</small><h2>Watch free live TV</h2></div><span className="count">Free</span></div>
-      <p>Live channels from Prasar Bharati. These official streams open from the broadcaster; channel availability can vary by region.</p>
+      <div className="section-head"><div><small>OFFICIAL FREE-TO-AIR • PRASAR BHARATI</small><h2>Free live TV channels</h2></div><span className="count">Official</span></div>
+      <p>Browse Doordarshan national and regional channels. Tap “Open live TV” to load the broadcaster’s official live-TV page, then choose a channel there. Live streams are supplied by Prasar Bharati; playback may vary by region and network.</p>
+      <div className="fta-channel-filters">{['All channels','National','Regional'].map(x=><button key={x} className={ftaCategory===x?'selected':''} onClick={()=>setFtaCategory(x)}>{x}</button>)}</div>
+      <div className="fta-channel-grid">{[
+        {name:'DD National',group:'National',lang:'Hindi'},
+        {name:'DD News',group:'National',lang:'Hindi'},
+        {name:'DD Sports',group:'National',lang:'Sports'},
+        {name:'DD Bharati',group:'National',lang:'Culture'},
+        {name:'DD Urdu',group:'National',lang:'Urdu'},
+        {name:'DD Kisan',group:'National',lang:'Hindi'},
+        {name:'DD Uttar Pradesh',group:'Regional',lang:'Hindi'},
+        {name:'DD Bihar',group:'Regional',lang:'Hindi'},
+        {name:'DD Madhya Pradesh',group:'Regional',lang:'Hindi'},
+        {name:'DD Rajasthan',group:'Regional',lang:'Hindi'},
+        {name:'DD Bangla',group:'Regional',lang:'Bengali'},
+        {name:'DD Tamil',group:'Regional',lang:'Tamil'},
+        {name:'DD Malayalam',group:'Regional',lang:'Malayalam'},
+        {name:'DD Saptagiri',group:'Regional',lang:'Telugu'},
+        {name:'DD Yadagiri',group:'Regional',lang:'Telugu'},
+        {name:'DD Chandana',group:'Regional',lang:'Kannada'},
+        {name:'DD Sahyadri',group:'Regional',lang:'Marathi'},
+        {name:'DD Girnar',group:'Regional',lang:'Gujarati'},
+        {name:'DD Punjabi',group:'Regional',lang:'Punjabi'},
+        {name:'DD Kashir',group:'Regional',lang:'Kashmiri'},
+        {name:'DD Assam',group:'Regional',lang:'Assamese'},
+        {name:'DD Arunprabha',group:'Regional',lang:'North-East'},
+        {name:'DD Odisha',group:'Regional',lang:'Odia'}
+      ].filter(ch=>ftaCategory==='All channels'||ch.group===ftaCategory).map(ch=><div className="fta-channel" key={ch.name}><div><b>{ch.name}</b><small>{ch.lang} • {ch.group}</small></div><button onClick={()=>setFtaPlayerOpen(true)}><Play size={13} fill="currentColor"/> Watch</button></div>)}</div>
       <div className="fta-actions">
-        <a className="primary-link" href="https://prasarbharati.gov.in/live-tv/" target="_blank" rel="noreferrer"><Play size={16} fill="currentColor"/> Watch official live TV <ExternalLink size={14}/></a>
-        <a className="secondary-link" href="https://prasarbharati.gov.in/en/waves/" target="_blank" rel="noreferrer">Free serials & archive on WAVES <ExternalLink size={14}/></a>
+        <button className="primary-link" onClick={()=>setFtaPlayerOpen(v=>!v)}><Play size={16} fill="currentColor"/> {ftaPlayerOpen?'Close live TV':'Open official live TV'} </button>
+        <a className="secondary-link" href="https://wavespb.com/" target="_blank" rel="noreferrer">Free serials & archive on WAVES <ExternalLink size={14}/></a>
       </div>
+      {ftaPlayerOpen&&<div className="fta-player"><div className="fta-player-head"><b>Prasar Bharati official live TV</b><a href="https://prasarbharati.gov.in/en/live-tv/" target="_blank" rel="noreferrer">Open separately <ExternalLink size={13}/></a></div><iframe title="Prasar Bharati official live TV" src="https://prasarbharati.gov.in/en/live-tv/" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen loading="lazy"/><p>If the broadcaster blocks embedded playback, use “Open separately” above. Shivasha does not relay or host the stream.</p></div>}
     </section>
     <section className="filters"><div className="section-head"><div><small>WORLDWIDE FILTERS</small><h2>Choose your culture</h2></div></div><div className="filter-grid">
       <label className="select-wrap"><Languages size={16}/><select value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(l=><option key={l}>{l}</option>)}</select></label>
@@ -114,7 +143,7 @@ export default function App() {
       </article>)}</div>}
       {!loading&&!error&&!indiaMode&&query.trim().length<2&&tab==='Explore'&&<div className="pagination"><span>{shows.length} serials loaded • Page {page+1}</span><button disabled={!hasMore} onClick={()=>setPage(p=>p+1)}>Load 250 more <ChevronRight size={16}/></button></div>}
     </section>
-    <section className="notice"><div className="notice-icon"><Radio size={20}/></div><div><b>Catalogue + verified free viewing</b><p>Serial details and episode metadata come from TVmaze; this catalogue does not itself stream those episodes. Use the official Prasar Bharati Live TV and WAVES links above for free-to-air live channels and available archive programmes. Availability depends on broadcaster and region. Shivasha does not host copyrighted streams.</p><a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze API attribution & licence <ExternalLink size={12}/></a></div></section>
+    <section className="notice"><div className="notice-icon"><Radio size={20}/></div><div><b>Catalogue + verified free viewing</b><p>Serial details and episode metadata come from TVmaze; this catalogue does not itself stream those episodes. Use the embedded official Prasar Bharati Live TV page above to browse national and regional DD channels; if embedding is blocked by the broadcaster, open it separately. WAVES provides live TV and archived programmes. Availability depends on broadcaster and region. Shivasha does not host copyrighted streams.</p><a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze API attribution & licence <ExternalLink size={12}/></a></div></section>
     <footer><div className="brand small-brand"><div className="brand-icon"><Tv size={18}/></div><div><b>SHIVASHA</b><span>TV SERIALS</span></div></div><p>Entertainment across every language and border.</p><small>© 2026 Shivasha • Global discovery catalogue</small></footer>
     {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal detail-modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setSelected(null)}><X/></button>{selected.image?.medium&&<img className="detail-image" src={selected.image.medium} alt={selected.name}/>}<small>GLOBAL SHOW DETAILS</small><h2>{selected.name}</h2><p className="meta-line">{countryOf(selected)} • {selected.language||'Language not listed'} • {selected.premiered?.slice(0,4)||'Year unknown'}</p><p>{clean(selected.summary)||'No synopsis is available for this title yet.'}</p><div className="episode-head"><b>Episodes</b><span>{episodes.length?episodes.length+' listed':''}</span></div>{episodesLoading?<p>Loading episode list...</p>:episodes.length?<div className="episode-list">{episodes.slice(0,12).map(ep=><div key={ep.id}><b>{(ep.season?'S'+ep.season:'Special')+(ep.number?' • E'+ep.number:'')} — {ep.name}</b><small>{ep.airdate||'Air date not listed'} {ep.runtime?' • '+ep.runtime+' min':''}</small></div>)}</div>:<p>Episode details are not available in this database.</p>}<a className="primary-link" href={selected.officialSite||selected.url||'https://www.tvmaze.com'} target="_blank" rel="noreferrer">Visit official site / show page <ExternalLink size={16}/></a></div></div>}
   </div>;
