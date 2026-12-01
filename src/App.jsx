@@ -1,33 +1,86 @@
-import React, { useMemo, useState } from 'react';
-import { Search, Play, Heart, Globe2, Languages, Tv, Film, Radio, Menu, ExternalLink, Bookmark, ChevronRight } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Search, Play, Heart, Globe2, Languages, Tv, Film, Radio, Menu, ExternalLink, Bookmark, ChevronLeft, ChevronRight, LoaderCircle, X } from 'lucide-react';
 
-const shows = [
- {id:1,title:'Anupamaa',language:'Hindi',country:'India',genre:'Family',year:2020,desc:'A family drama about identity, relationships and self-respect.',source:'https://www.youtube.com/results?search_query=Anupamaa+official+full+episodes'},
- {id:2,title:'Yeh Rishta Kya Kehlata Hai',language:'Hindi',country:'India',genre:'Drama',year:2009,desc:'A long-running story of family bonds and relationships.',source:'https://www.youtube.com/results?search_query=Yeh+Rishta+Kya+Kehlata+Hai+official+episodes'},
- {id:3,title:'Taarak Mehta Ka Ooltah Chashmah',language:'Hindi',country:'India',genre:'Comedy',year:2008,desc:'Neighbourhood friendships and everyday comedy.',source:'https://www.youtube.com/results?search_query=Taarak+Mehta+official+episodes'},
- {id:4,title:'Kyunki Saas Bhi Kabhi Bahu Thi',language:'Hindi',country:'India',genre:'Family',year:2000,desc:'A classic Indian family television drama.',source:'https://www.youtube.com/results?search_query=Kyunki+Saas+Bhi+Kabhi+Bahu+Thi+official'},
- {id:5,title:'The Good Doctor',language:'English',country:'United States',genre:'Drama',year:2017,desc:'Medical drama following a young surgical resident.',source:'https://www.youtube.com/results?search_query=The+Good+Doctor+official+episodes'},
- {id:6,title:'Sherlock',language:'English',country:'United Kingdom',genre:'Mystery',year:2010,desc:'A modern mystery series inspired by Sherlock Holmes.',source:'https://www.youtube.com/results?search_query=Sherlock+BBC+official'},
- {id:7,title:'Kızılcık Şerbeti',language:'Türkçe',country:'Türkiye',genre:'Drama',year:2022,desc:'A Turkish family and relationship drama.',source:'https://www.youtube.com/results?search_query=Kizilcik+Serbeti+official'},
- {id:8,title:'First Love',language:'日本語',country:'Japan',genre:'Romance',year:2022,desc:'A Japanese romantic drama series.',source:'https://www.youtube.com/results?search_query=First+Love+Japanese+series+official'},
- {id:9,title:'Crash Landing on You',language:'한국어',country:'South Korea',genre:'Romance',year:2019,desc:'A South Korean romantic drama.',source:'https://www.youtube.com/results?search_query=Crash+Landing+on+You+official'},
- {id:10,title:'Maya',language:'Español',country:'Mexico',genre:'Drama',year:2023,desc:'Explore Spanish-language television stories.',source:'https://www.youtube.com/results?search_query=Spanish+TV+serial+official+episodes'}
-];
-const languages=['All languages','Hindi','English','Bhojpuri','Awadhi','Urdu','বাংলা','ਪੰਜਾਬੀ','मराठी','தமிழ்','తెలుగు','ಕನ್ನಡ','മലയാളം','ગુજરાતી','ଓଡ଼ିଆ','অসমীয়া','नेपाली','Türkçe','日本語','한국어','Español','Français','العربية','中文'];
-const genres=['All','Family','Drama','Comedy','Mystery','Romance'];
-export default function App(){
- const [query,setQuery]=useState(''); const [language,setLanguage]=useState('All languages'); const [genre,setGenre]=useState('All'); const [tab,setTab]=useState('Explore'); const [saved,setSaved]=useState([]); const [selected,setSelected]=useState(null);
- const filtered=useMemo(()=>shows.filter(s=>(tab!=='Saved'||saved.includes(s.id))&&(language==='All languages'||s.language===language)&& (genre==='All'||s.genre===genre) && (s.title+' '+s.country+' '+s.language+' '+s.genre).toLowerCase().includes(query.toLowerCase())),[query,language,genre,tab,saved]);
- const toggle=id=>setSaved(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
- return <div className="app"><header><div className="brand"><div className="brand-icon"><Tv size={23}/></div><div><b>SHIVASHA</b><span>TV SERIALS</span></div></div><button className="avatar" aria-label="Menu"><Menu/></button></header>
- <section className="hero"><div className="eyebrow"><span className="live-dot"/> STORIES WITHOUT BORDERS</div><h1>Your world.<br/><em>Your stories.</em></h1><p>Discover television serials across languages, cultures and generations.</p><div className="hero-pills"><span><Globe2 size={14}/> Global catalogue</span><span><Languages size={14}/> Mother tongues</span></div></section>
- <div className="search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search serials, countries, languages..."/><kbd>⌕</kbd></div>
- <nav className="tabs">{['Explore','Saved'].map(t=><button className={tab===t?'active':''} onClick={()=>setTab(t)} key={t}>{t==='Explore'?<Film size={16}/>:<Bookmark size={16}/>} {t}</button>)}</nav>
- <section className="filters"><div className="section-head"><div><small>PERSONALIZE</small><h2>Browse your way</h2></div></div><label className="select-wrap"><Languages size={16}/><select value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(l=><option key={l}>{l}</option>)}</select></label><div className="chips">{genres.map(g=><button key={g} onClick={()=>setGenre(g)} className={genre===g?'chosen':''}>{g}</button>)}</div></section>
- <section className="catalog"><div className="section-head"><div><small>{tab==='Saved'?'YOUR COLLECTION':'HANDPICKED DISCOVERY'}</small><h2>{tab==='Saved'?'Saved serials':'Explore serials'}</h2></div><span className="count">{filtered.length} titles</span></div>
- {filtered.length===0?<div className="empty"><Tv size={30}/><b>No serials found</b><span>Try another search or language filter.</span></div>:<div className="cards">{filtered.map((s,i)=><article className="show-card" key={s.id}><div className={'poster poster-'+(i%6)}><div className="poster-top"><span>{s.country}</span><button onClick={()=>toggle(s.id)} aria-label="Save serial" className={saved.includes(s.id)?'saved':''}><Heart size={18} fill={saved.includes(s.id)?'currentColor':'none'}/></button></div><div className="poster-art"><Tv size={36}/><b>{s.title}</b><small>{s.language} • {s.year}</small></div><div className="poster-bottom"><span>{s.genre}</span><span>TV SERIES</span></div></div><div className="show-info"><div><h3>{s.title}</h3><p>{s.desc}</p></div><button className="watch" onClick={()=>setSelected(s)}><Play size={15} fill="currentColor"/> Watch</button></div></article>)}</div>}</section>
- <section className="notice"><div className="notice-icon"><Radio size={20}/></div><div><b>Official sources only</b><p>Episodes open through authorized broadcaster or studio destinations. Availability and language options depend on each rights holder.</p></div></section>
- <footer><div className="brand small-brand"><div className="brand-icon"><Tv size={18}/></div><div><b>SHIVASHA</b><span>TV SERIALS</span></div></div><p>Entertainment across every language.</p><small>© 2026 Shivasha • Discovery catalogue demo</small></footer>
- {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setSelected(null)}>×</button><div className="modal-icon"><Play size={28} fill="currentColor"/></div><small>OFFICIAL VIEWING DESTINATION</small><h2>{selected.title}</h2><p>{selected.desc}</p><p className="source-note">You will continue to a search for official episodes. Check the channel or broadcaster identity before watching.</p><a className="primary-link" href={selected.source} target="_blank" rel="noreferrer">Find official episodes <ExternalLink size={16}/></a></div></div>}
- </div>
+const API = 'https://api.tvmaze.com';
+const clean = (html='') => html.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+const countryOf = s => s.network?.country?.name || s.webChannel?.country?.name || s.dvdCountry?.name || 'International';
+const channelOf = s => s.network?.name || s.webChannel?.name || 'Not listed';
+
+export default function App() {
+  const [query,setQuery] = useState('');
+  const [language,setLanguage] = useState('All languages');
+  const [country,setCountry] = useState('All countries');
+  const [genre,setGenre] = useState('All genres');
+  const [tab,setTab] = useState('Explore');
+  const [saved,setSaved] = useState(()=>{ try{return JSON.parse(localStorage.getItem('shivasha-tv-saved')||'[]')}catch{return []} });
+  const [shows,setShows] = useState([]);
+  const [loading,setLoading] = useState(true);
+  const [error,setError] = useState('');
+  const [page,setPage] = useState(0);
+  const [hasMore,setHasMore] = useState(true);
+  const [selected,setSelected] = useState(null);
+  const [episodes,setEpisodes] = useState([]);
+  const [episodesLoading,setEpisodesLoading] = useState(false);
+
+  useEffect(()=>{ try{localStorage.setItem('shivasha-tv-saved',JSON.stringify(saved))}catch{} },[saved]);
+  useEffect(()=>{
+    let cancelled=false;
+    const load=async()=>{
+      setLoading(true);setError('');
+      try{
+        const url=query.trim().length>=2
+          ? API+'/search/shows?q='+encodeURIComponent(query.trim())
+          : API+'/shows?page='+page;
+        const response=await fetch(url);
+        if(!response.ok) throw new Error(response.status===429?'The global catalogue is busy. Please wait a moment and retry.':'Could not load the global catalogue.');
+        const data=await response.json();
+        const items=query.trim().length>=2?data.map(x=>x.show):data;
+        if(!cancelled){setShows(items);setHasMore(query.trim().length<2 && data.length===250);}
+      }catch(e){if(!cancelled){setError(e.message||'Network error. Please check your internet connection.');setShows([])}}
+      finally{if(!cancelled)setLoading(false)}
+    };
+    const timer=setTimeout(load,query.trim().length>=2?400:0);
+    return ()=>{cancelled=true;clearTimeout(timer)};
+  },[query,page]);
+
+  useEffect(()=>{setPage(0)},[query]);
+  useEffect(()=>{
+    if(!selected)return;
+    let cancelled=false;
+    setEpisodes([]);setEpisodesLoading(true);
+    fetch(API+'/shows/'+selected.id+'/episodes')
+      .then(r=>{if(!r.ok)throw new Error('Episodes unavailable');return r.json()})
+      .then(data=>{if(!cancelled)setEpisodes(data)})
+      .catch(()=>{if(!cancelled)setEpisodes([])})
+      .finally(()=>{if(!cancelled)setEpisodesLoading(false)});
+    return ()=>{cancelled=true};
+  },[selected]);
+
+  const languages=useMemo(()=>['All languages',...new Set(shows.map(s=>s.language).filter(Boolean))].sort((a,b)=>a==='All languages'?-1:a.localeCompare(b)),[shows]);
+  const countries=useMemo(()=>['All countries',...new Set(shows.map(countryOf))].sort((a,b)=>a==='All countries'?-1:a.localeCompare(b)),[shows]);
+  const genres=useMemo(()=>['All genres',...new Set(shows.flatMap(s=>s.genres||[]))].sort((a,b)=>a==='All genres'?-1:a.localeCompare(b)),[shows]);
+  const filtered=useMemo(()=>shows.filter(s=>(tab!=='Saved'||saved.includes(s.id))&&(language==='All languages'||s.language===language)&&(country==='All countries'||countryOf(s)===country)&&(genre==='All genres'||(s.genres||[]).includes(genre))),[shows,tab,saved,language,country,genre]);
+  const toggle=id=>setSaved(v=>v.includes(id)?v.filter(x=>x!==id):[...v,id]);
+
+  return <div className="app">
+    <header><div className="brand"><div className="brand-icon"><Tv size={23}/></div><div><b>SHIVASHA</b><span>TV SERIALS • WORLDWIDE</span></div></div><button className="avatar" aria-label="Menu"><Menu/></button></header>
+    <section className="hero"><div className="eyebrow"><span className="live-dot"/> STORIES WITHOUT BORDERS</div><h1>One world.<br/><em>Every story.</em></h1><p>Discover television series from countries, cultures and languages around the world. Search a growing global catalogue.</p><div className="hero-pills"><span><Globe2 size={14}/> Worldwide discovery</span><span><Languages size={14}/> Mother tongues</span><span><Film size={14}/> Episodes & seasons</span></div></section>
+    <div className="search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search any serial, country or show title..."/><kbd>GLOBAL</kbd></div>
+    <nav className="tabs">{['Explore','Saved'].map(t=><button className={tab===t?'active':''} onClick={()=>setTab(t)} key={t}>{t==='Explore'?<Film size={16}/>:<Bookmark size={16}/>} {t}</button>)}</nav>
+    <section className="filters"><div className="section-head"><div><small>WORLDWIDE FILTERS</small><h2>Choose your culture</h2></div></div><div className="filter-grid">
+      <label className="select-wrap"><Languages size={16}/><select value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(l=><option key={l}>{l}</option>)}</select></label>
+      <label className="select-wrap"><Globe2 size={16}/><select value={country} onChange={e=>setCountry(e.target.value)}>{countries.map(c=><option key={c}>{c}</option>)}</select></label>
+      <label className="select-wrap"><Film size={16}/><select value={genre} onChange={e=>setGenre(e.target.value)}>{genres.map(g=><option key={g}>{g}</option>)}</select></label>
+    </div></section>
+    <section className="catalog"><div className="section-head"><div><small>{query.trim().length>=2?'GLOBAL SEARCH RESULTS':tab==='Saved'?'YOUR COLLECTION':'WORLDWIDE TV DATABASE'}</small><h2>{query.trim().length>=2?'Matching serials':tab==='Saved'?'Saved serials':'Explore the world'}</h2></div><span className="count">{filtered.length} titles</span></div>
+      {loading?<div className="empty"><LoaderCircle className="spin" size={28}/><b>Loading worldwide catalogue...</b><span>Connecting to the TV series database.</span></div>:error?<div className="empty"><Radio size={28}/><b>Catalogue temporarily unavailable</b><span>{error}</span><button className="retry" onClick={()=>setQuery(q=>q+' ')}>Try again</button></div>:filtered.length===0?<div className="empty"><Tv size={30}/><b>No serials found</b><span>Try another title or change the filters.</span></div>:<div className="cards">{filtered.map(s=><article className="show-card" key={s.id}>
+        <div className="poster">{s.image?.medium?<img src={s.image.medium} alt={s.name} loading="lazy"/>:<div className="poster-placeholder"><Tv size={36}/><b>{s.name}</b></div>}<div className="poster-top"><span>{countryOf(s)}</span><button onClick={()=>toggle(s.id)} aria-label="Save serial" className={saved.includes(s.id)?'saved':''}><Heart size={18} fill={saved.includes(s.id)?'currentColor':'none'}/></button></div><div className="poster-bottom"><span>{s.status||'TV SERIES'}</span><span>{s.premiered?.slice(0,4)||'Year N/A'}</span></div></div>
+        <div className="show-info"><div><h3>{s.name}</h3><p>{[s.language,channelOf(s)].filter(Boolean).join(' • ')}</p><p>{(s.genres||[]).slice(0,2).join(' / ')||'Television series'}</p></div><button className="watch" onClick={()=>setSelected(s)}><Play size={15} fill="currentColor"/> Details</button></div>
+      </article>)}</div>}
+      {!loading&&!error&&query.trim().length<2&&tab==='Explore'&&<div className="pagination"><button disabled={page===0} onClick={()=>setPage(p=>Math.max(0,p-1))}><ChevronLeft size={16}/> Previous</button><span>Catalogue page {page+1}</span><button disabled={!hasMore} onClick={()=>setPage(p=>p+1)}>Next <ChevronRight size={16}/></button></div>}
+    </section>
+    <section className="notice"><div className="notice-icon"><Radio size={20}/></div><div><b>Global catalogue, official viewing</b><p>Show information and episode metadata are provided by TVmaze. Watch links go to listed official sites where available. Streaming rights and availability depend on each broadcaster and country; this app does not host copyrighted episodes.</p><a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze API attribution & licence <ExternalLink size={12}/></a></div></section>
+    <footer><div className="brand small-brand"><div className="brand-icon"><Tv size={18}/></div><div><b>SHIVASHA</b><span>TV SERIALS</span></div></div><p>Entertainment across every language and border.</p><small>© 2026 Shivasha • Global discovery catalogue</small></footer>
+    {selected&&<div className="modal-backdrop" onClick={()=>setSelected(null)}><div className="modal detail-modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={()=>setSelected(null)}><X/></button>{selected.image?.medium&&<img className="detail-image" src={selected.image.medium} alt={selected.name}/>}<small>GLOBAL SHOW DETAILS</small><h2>{selected.name}</h2><p className="meta-line">{countryOf(selected)} • {selected.language||'Language not listed'} • {selected.premiered?.slice(0,4)||'Year unknown'}</p><p>{clean(selected.summary)||'No synopsis is available for this title yet.'}</p><div className="episode-head"><b>Episodes</b><span>{episodes.length?episodes.length+' listed':''}</span></div>{episodesLoading?<p>Loading episode list...</p>:episodes.length?<div className="episode-list">{episodes.slice(0,12).map(ep=><div key={ep.id}><b>{(ep.season?'S'+ep.season:'Special')+(ep.number?' • E'+ep.number:'')} — {ep.name}</b><small>{ep.airdate||'Air date not listed'} {ep.runtime?' • '+ep.runtime+' min':''}</small></div>)}</div>:<p>Episode details are not available in this database.</p>}<a className="primary-link" href={selected.officialSite||selected.url||'https://www.tvmaze.com'} target="_blank" rel="noreferrer">Visit official site / show page <ExternalLink size={16}/></a></div></div>}
+  </div>;
 }
