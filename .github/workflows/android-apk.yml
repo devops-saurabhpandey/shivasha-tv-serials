@@ -48,7 +48,12 @@ jobs:
           echo "Using Android SDK at $SDK_ROOT"
       - name: Accept Android SDK licenses
         shell: bash
-        run: yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
+        run: |
+          set +e
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
+          sdkmanager_status=${PIPESTATUS[1]}
+          set -e
+          exit "$sdkmanager_status"
       - name: Install Android SDK packages
         run: "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Verify Android SDK
