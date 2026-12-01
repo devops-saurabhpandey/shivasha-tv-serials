@@ -21,6 +21,7 @@ export default function App() {
   const [selected,setSelected] = useState(null);
   const [episodes,setEpisodes] = useState([]);
   const [episodesLoading,setEpisodesLoading] = useState(false);
+  const [retryCount,setRetryCount] = useState(0);
 
   useEffect(()=>{ try{localStorage.setItem('shivasha-tv-saved',JSON.stringify(saved))}catch{} },[saved]);
   useEffect(()=>{
@@ -35,15 +36,17 @@ export default function App() {
         if(!response.ok) throw new Error(response.status===429?'The global catalogue is busy. Please wait a moment and retry.':'Could not load the global catalogue.');
         const data=await response.json();
         const items=query.trim().length>=2?data.map(x=>x.show):data;
-        if(!cancelled){setShows(items);setHasMore(query.trim().length<2 && data.length===250);}
+        if(!cancelled){
+          if(query.trim().length>=2 || page===0) setShows(items);
+          else setShows(previous=>{const ids=new Set(previous.map(show=>show.id));return [...previous,...items.filter(show=>!ids.has(show.id))]});
+          setHasMore(query.trim().length<2 && data.length===250);
+        }
       }catch(e){if(!cancelled){setError(e.message||'Network error. Please check your internet connection.');setShows([])}}
       finally{if(!cancelled)setLoading(false)}
     };
     const timer=setTimeout(load,query.trim().length>=2?400:0);
     return ()=>{cancelled=true;clearTimeout(timer)};
-  },[query,page]);
-
-  useEffect(()=>{setPage(0)},[query]);
+  },[query,page,retryCount]);
   useEffect(()=>{
     if(!selected)return;
     let cancelled=false;
@@ -65,7 +68,7 @@ export default function App() {
   return <div className="app">
     <header><div className="brand"><div className="brand-icon"><Tv size={23}/></div><div><b>SHIVASHA</b><span>TV SERIALS • WORLDWIDE</span></div></div><button className="avatar" aria-label="Menu"><Menu/></button></header>
     <section className="hero"><div className="eyebrow"><span className="live-dot"/> STORIES WITHOUT BORDERS</div><h1>One world.<br/><em>Every story.</em></h1><p>Discover television series from countries, cultures and languages around the world. Search a growing global catalogue.</p><div className="hero-pills"><span><Globe2 size={14}/> Worldwide discovery</span><span><Languages size={14}/> Mother tongues</span><span><Film size={14}/> Episodes & seasons</span></div></section>
-    <div className="search"><Search size={19}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search any serial, country or show title..."/><kbd>GLOBAL</kbd></div>
+    <div className="search"><Search size={19}/><input value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}} placeholder="Search any serial, country or show title..."/><kbd>GLOBAL</kbd></div>
     <nav className="tabs">{['Explore','Saved'].map(t=><button className={tab===t?'active':''} onClick={()=>setTab(t)} key={t}>{t==='Explore'?<Film size={16}/>:<Bookmark size={16}/>} {t}</button>)}</nav>
     <section className="filters"><div className="section-head"><div><small>WORLDWIDE FILTERS</small><h2>Choose your culture</h2></div></div><div className="filter-grid">
       <label className="select-wrap"><Languages size={16}/><select value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(l=><option key={l}>{l}</option>)}</select></label>
@@ -73,11 +76,11 @@ export default function App() {
       <label className="select-wrap"><Film size={16}/><select value={genre} onChange={e=>setGenre(e.target.value)}>{genres.map(g=><option key={g}>{g}</option>)}</select></label>
     </div></section>
     <section className="catalog"><div className="section-head"><div><small>{query.trim().length>=2?'GLOBAL SEARCH RESULTS':tab==='Saved'?'YOUR COLLECTION':'WORLDWIDE TV DATABASE'}</small><h2>{query.trim().length>=2?'Matching serials':tab==='Saved'?'Saved serials':'Explore the world'}</h2></div><span className="count">{filtered.length} titles</span></div>
-      {loading?<div className="empty"><LoaderCircle className="spin" size={28}/><b>Loading worldwide catalogue...</b><span>Connecting to the TV series database.</span></div>:error?<div className="empty"><Radio size={28}/><b>Catalogue temporarily unavailable</b><span>{error}</span><button className="retry" onClick={()=>setQuery(q=>q+' ')}>Try again</button></div>:filtered.length===0?<div className="empty"><Tv size={30}/><b>No serials found</b><span>Try another title or change the filters.</span></div>:<div className="cards">{filtered.map(s=><article className="show-card" key={s.id}>
+      {loading?<div className="empty"><LoaderCircle className="spin" size={28}/><b>Loading worldwide catalogue...</b><span>Connecting to the TV series database.</span></div>:error?<div className="empty"><Radio size={28}/><b>Catalogue temporarily unavailable</b><span>{error}</span><button className="retry" onClick={()=>setRetryCount(v=>v+1)}>Try again</button></div>:filtered.length===0?<div className="empty"><Tv size={30}/><b>No serials found</b><span>Try another title or change the filters.</span></div>:<div className="cards">{filtered.map(s=><article className="show-card" key={s.id}>
         <div className="poster">{s.image?.medium?<img src={s.image.medium} alt={s.name} loading="lazy"/>:<div className="poster-placeholder"><Tv size={36}/><b>{s.name}</b></div>}<div className="poster-top"><span>{countryOf(s)}</span><button onClick={()=>toggle(s.id)} aria-label="Save serial" className={saved.includes(s.id)?'saved':''}><Heart size={18} fill={saved.includes(s.id)?'currentColor':'none'}/></button></div><div className="poster-bottom"><span>{s.status||'TV SERIES'}</span><span>{s.premiered?.slice(0,4)||'Year N/A'}</span></div></div>
         <div className="show-info"><div><h3>{s.name}</h3><p>{[s.language,channelOf(s)].filter(Boolean).join(' • ')}</p><p>{(s.genres||[]).slice(0,2).join(' / ')||'Television series'}</p></div><button className="watch" onClick={()=>setSelected(s)}><Play size={15} fill="currentColor"/> Details</button></div>
       </article>)}</div>}
-      {!loading&&!error&&query.trim().length<2&&tab==='Explore'&&<div className="pagination"><button disabled={page===0} onClick={()=>setPage(p=>Math.max(0,p-1))}><ChevronLeft size={16}/> Previous</button><span>Catalogue page {page+1}</span><button disabled={!hasMore} onClick={()=>setPage(p=>p+1)}>Next <ChevronRight size={16}/></button></div>}
+      {!loading&&!error&&query.trim().length<2&&tab==='Explore'&&<div className="pagination"><span>{shows.length} serials loaded • Page {page+1}</span><button disabled={!hasMore} onClick={()=>setPage(p=>p+1)}>Load 250 more <ChevronRight size={16}/></button></div>}
     </section>
     <section className="notice"><div className="notice-icon"><Radio size={20}/></div><div><b>Global catalogue, official viewing</b><p>Show information and episode metadata are provided by TVmaze. Watch links go to listed official sites where available. Streaming rights and availability depend on each broadcaster and country; this app does not host copyrighted episodes.</p><a href="https://www.tvmaze.com/api" target="_blank" rel="noreferrer">TVmaze API attribution & licence <ExternalLink size={12}/></a></div></section>
     <footer><div className="brand small-brand"><div className="brand-icon"><Tv size={18}/></div><div><b>SHIVASHA</b><span>TV SERIALS</span></div></div><p>Entertainment across every language and border.</p><small>© 2026 Shivasha • Global discovery catalogue</small></footer>
