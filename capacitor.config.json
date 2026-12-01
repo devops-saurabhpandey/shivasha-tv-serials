@@ -1,0 +1,6 @@
+{
+  "appId": "com.shivasha.tvserials",
+  "appName": "Shivasha TV Serials",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}
