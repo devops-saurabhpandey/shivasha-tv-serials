@@ -25,3 +25,11 @@
 .episode-list>div{padding:10px 0;border-bottom:1px solid #ffffff12}
 .episode-list b,.episode-list small{display:block}.episode-list b{font-size:11px}.episode-list small{margin-top:4px}
 @media(max-width:650px){.filter-grid{grid-template-columns:1fr}.poster{height:190px}.show-info{flex-direction:column;align-items:flex-start}.watch{padding:8px 11px}}
+
+/* Official free-to-air viewing links */
+.fta-live{margin:22px 0 30px;padding:18px;background:linear-gradient(135deg,#262438,#1b1a29);border:1px solid #e3b47745;border-radius:16px}
+.fta-live>p{font-size:12px;line-height:1.6;color:#aaa8b8;margin:10px 0 0}
+.fta-actions{display:flex;gap:10px;flex-wrap:wrap}
+.fta-actions .primary-link{margin-top:14px}
+.secondary-link{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;padding:13px 14px;border:1px solid #ffffff30;border-radius:12px;color:#f0d6b5;text-decoration:none;font-size:12px;font-weight:700}
+@media(max-width:480px){.fta-actions{flex-direction:column}.fta-actions>a{width:100%;box-sizing:border-box}}
