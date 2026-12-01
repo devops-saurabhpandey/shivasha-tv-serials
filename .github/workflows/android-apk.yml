@@ -28,36 +28,19 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Locate Android SDK
-        shell: bash
-        run: |
-          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
-          if [ ! -d "$SDK_ROOT" ]; then
-            echo "::error::Android SDK directory not found: $SDK_ROOT"
-            exit 1
-          fi
-          SDKMANAGER="$(find "$SDK_ROOT" -type f -name sdkmanager 2>/dev/null | head -n 1)"
-          if [ -z "$SDKMANAGER" ]; then
-            echo "::error::sdkmanager not found under $SDK_ROOT"
-            exit 1
-          fi
-          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
-          echo "$(dirname "$SDKMANAGER")" >> "$GITHUB_PATH"
-          echo "SDKMANAGER=$SDKMANAGER" >> "$GITHUB_ENV"
-          echo "Using Android SDK at $SDK_ROOT"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: 15859902
+          packages: ''
+      - name: Install Android build packages
+        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Accept Android SDK licenses
-        shell: bash
-        run: |
-          set +e
-          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
-          sdkmanager_status=${PIPESTATUS[1]}
-          set -e
-          exit "$sdkmanager_status"
-      - name: Install Android SDK packages
-        run: "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+        run: yes | sdkmanager --licenses || true
       - name: Verify Android SDK
-        run: "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --list_installed
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          sdkmanager --list_installed
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew --no-daemon assembleDebug
       - name: Upload APK
