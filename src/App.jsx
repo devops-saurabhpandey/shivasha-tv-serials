@@ -131,6 +131,18 @@ export default function App() {
       </div>
       {ftaPlayerOpen&&<div className="fta-player"><div className="fta-player-head"><b>Prasar Bharati official live TV</b><a href="https://prasarbharati.gov.in/en/live-tv/" target="_blank" rel="noreferrer">Open separately <ExternalLink size={13}/></a></div><iframe title="Prasar Bharati official live TV" src="https://prasarbharati.gov.in/en/live-tv/" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen loading="lazy"/><p>If the broadcaster blocks embedded playback, use “Open separately” above. Shivasha does not relay or host the stream.</p></div>}
     </section>
+    <section className="free-watch">
+      <div className="section-head"><div><small>NO PAID SUBSCRIPTION REQUIRED</small><h2>Watch free serials</h2></div><span className="count">Free / ad-supported</span></div>
+      <p className="free-watch-intro">In platforms par free catalogue ya free episodes milte hain. Paid title par lock dikhe to use skip karein—Shivasha aapko free options tak le jayega.</p>
+      <div className="free-platform-grid">
+        <a className="free-platform" href="https://wavespb.com/" target="_blank" rel="noreferrer"><span className="free-tag">FREE</span><b>WAVES – Doordarshan</b><small>Live DD channels, classic serials aur archive programmes.</small><strong>Open WAVES ↗</strong></a>
+        <a className="free-platform" href="https://play.google.com/store/apps/details?id=com.dangalplay.tv" target="_blank" rel="noreferrer"><span className="free-tag">FREE EPISODES</span><b>Dangal Play</b><small>Dangal TV ke latest episodes free; ads ya account conditions ho sakti hain.</small><strong>Install / Open ↗</strong></a>
+        <a className="free-platform" href="https://play.google.com/store/apps/details?id=com.mxtech.videoplayer.online" target="_blank" rel="noreferrer"><span className="free-tag">FREE WITH ADS</span><b>Amazon MX Player</b><small>Free shows, TV content aur dubbed international dramas; premium items alag hain.</small><strong>Install / Open ↗</strong></a>
+        <a className="free-platform" href="https://www.primevideo.com/" target="_blank" rel="noreferrer"><span className="free-tag">FREE TO ME</span><b>Prime Video – Free To Me</b><small>Non-Prime users ke liye selected free ad-supported titles, availability badal sakti hai.</small><strong>Open Prime Video ↗</strong></a>
+        <a className="free-platform" href="https://www.youtube.com/" target="_blank" rel="noreferrer"><span className="free-tag">FREE</span><b>Official YouTube channels</b><small>Broadcasters ke verified channels par full episodes aur classic serials.</small><strong>Open YouTube ↗</strong></a>
+      </div>
+      <p className="free-watch-note">Note: Har serial har platform par free nahi hota. Shivasha sirf official/licensed viewing sources kholta hai; kisi paid subscription ya paywall ko bypass nahi karta.</p>
+    </section>
     <section className="filters"><div className="section-head"><div><small>WORLDWIDE FILTERS</small><h2>Choose your culture</h2></div></div><div className="filter-grid">
       <label className="select-wrap"><Languages size={16}/><select value={language} onChange={e=>setLanguage(e.target.value)}>{languages.map(l=><option key={l}>{l}</option>)}</select></label>
       <label className="select-wrap"><Globe2 size={16}/><select value={country} onChange={e=>setCountry(e.target.value)}>{countries.map(c=><option key={c}>{c}</option>)}</select></label>
