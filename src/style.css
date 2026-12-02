@@ -52,3 +52,16 @@
 .fta-player iframe{display:block;width:100%;height:420px;border:0;background:#08080d}
 .fta-player>p{padding:0 12px 10px;color:#aaa8b8;font-size:10px;line-height:1.5}
 @media(max-width:480px){.fta-channel-grid{grid-template-columns:1fr}.fta-player iframe{height:350px}}
+
+
+.free-watch{padding:30px 0 10px}
+.free-watch-intro,.free-watch-note{color:#aaa8b5;font-size:13px;line-height:1.65}
+.free-platform-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.free-platform{position:relative;display:flex;flex-direction:column;gap:8px;min-height:148px;padding:16px;text-decoration:none;color:#f7f5f2;background:linear-gradient(145deg,#222236,#191925);border:1px solid #ffffff20;border-radius:15px}
+.free-platform b{font-size:14px;padding-right:4px}
+.free-platform small{font-size:11px;line-height:1.5;color:#aaa8b5}
+.free-platform strong{font-size:11px;color:#e6b77f;margin-top:auto}
+.free-tag{align-self:flex-start;padding:4px 7px;border-radius:5px;background:#dba96d20;color:#e6b77f;font-size:9px;font-weight:800;letter-spacing:1px}
+.free-platform:active{transform:scale(.99)}
+.free-watch-note{font-size:11px;margin-top:14px}
+@media(min-width:760px){.free-platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
