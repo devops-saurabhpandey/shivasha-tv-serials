@@ -81,3 +81,12 @@
 .regional-show{flex-direction:row;justify-content:space-between;align-items:center;margin-top:7px;font-size:10px}
 .regional-show strong{white-space:nowrap}
 @media(max-width:480px){.dangal-shows-grid,.regional-show-grid{grid-template-columns:1fr}.dangal-shows-heading,.regional-language-head{align-items:flex-start;flex-wrap:wrap}}
+
+
+/* Official live video player */
+.fta-player-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.fta-player-tabs button{border:1px solid var(--line,#343b4a);background:var(--surface,#151b27);color:inherit;border-radius:999px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}
+.fta-player-tabs button.selected{background:var(--accent,#6d5dfc);border-color:var(--accent,#6d5dfc);color:#fff}
+.fta-video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#05070b;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);margin:12px 0 18px}
+.fta-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:520px){.fta-player-tabs button{flex:1 1 calc(50% - 8px);font-size:12px;padding:9px 8px}.fta-video-frame{border-radius:10px}}
