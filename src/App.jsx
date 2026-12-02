@@ -153,7 +153,10 @@ export default function App() {
             {language:'Telugu',channel:'Zee Telugu',handle:'zeetvtelugu',shows:['Ummadi Kutumbam','Runanubandham','Premabhishekam','Nindu Noorella Saavasam','Jagadhatri']},
             {language:'Marathi',channel:'Zee Marathi',handle:'zeemarathi',shows:['Sanai Chaughade','Veen Doghatli Hi Tutena','Taarini','Mazhi Tuzhi Reshimgaath','Ratris Khel Chale']},
             {language:'Odia',channel:'Zee Sarthak',handle:'zsarthaktv',shows:['Suna Jhia','Tu Khara Mun Chhai','Bhagya Rekha','Tuma Bina','Madhura Sansar']},
-            {language:'Malayalam',channel:'Zee Keralam',handle:'zeekeralam',shows:['Durga','Kanmashi','Valyettan','Chembarathi','Krishnagadha']}
+            {language:'Malayalam',channel:'Zee Keralam',handle:'zeekeralam',shows:['Durga','Kanmashi','Valyettan','Chembarathi','Krishnagadha']},
+            {language:'Punjabi',channel:'Zee Punjabi',handle:'punjabizee',shows:['Shivika','Dilan De Rishtey','Heer Tey Tedhi Kheer','Sehajveer','Dheeyan Meriyan']},
+            {language:'Gujarati',channel:'Colors Gujarati',handle:'colorsgujarati',shows:['Kanku - Rang Paarko','Moti Baa Ni Nani Vahu','Manmelo','Rangai Jaane Rang Ma','Daily Jalso']},
+            {language:'Assamese',channel:'Rang TV',handle:'rangtv',shows:['Ardhangini','Bristi','Akashi Ganga','Puwati Tora','Phut Gadhuli']}
           ].map(group=><div className="regional-language" key={group.channel}>
             <div className="regional-language-head"><div><span className="free-tag">{group.language}</span><b>{group.channel}</b></div><a href={'https://www.youtube.com/@'+group.handle} target="_blank" rel="noreferrer">Official channel ↗</a></div>
             {group.shows.map(title=><a className="regional-show" key={title} href={'https://www.youtube.com/@'+group.handle+'/search?query='+encodeURIComponent(title+' full episode')} target="_blank" rel="noreferrer"><span>{title}</span><strong>Find episodes ↗</strong></a>)}
