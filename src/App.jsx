@@ -143,6 +143,19 @@ export default function App() {
         ].map(title=><a className="dangal-show-link" key={title} href={'https://www.youtube.com/@DangalTVChannel/search?query='+encodeURIComponent(title+' full episode')} target="_blank" rel="noreferrer"><span className="free-tag">FREE ON YOUTUBE*</span><b>{title}</b><small>Official episodes & latest uploads</small><strong>Find episodes <ExternalLink size={13}/></strong></a>)}</div>
         <small className="dangal-footnote">*Availability depends on the episode and region. Links open the verified broadcaster channel's search results; no episodes are hosted by Shivasha.</small>
       </div>
+      <div className="regional-free">
+        <div className="dangal-shows-heading"><b>Regional language serials – official broadcaster channels</b><span>Free episodes where published</span></div>
+        <div className="regional-show-grid">
+          {[
+            {language:'Bengali',channel:'Zee Bangla',handle:'zeebangla',shows:['Annapurnar Lokkhira','Parineeta','Kusum','Dulari','Jowar Bhanta']},
+            {language:'Kannada',channel:'Zee Kannada',handle:'zeekannada',shows:['Lakshmi Nivasa','Sri Raghavendra Mahathme']}
+          ].map(group=><div className="regional-language" key={group.channel}>
+            <div className="regional-language-head"><div><span className="free-tag">{group.language}</span><b>{group.channel}</b></div><a href={'https://www.youtube.com/@'+group.handle} target="_blank" rel="noreferrer">Official channel ↗</a></div>
+            {group.shows.map(title=><a className="regional-show" key={title} href={'https://www.youtube.com/@'+group.handle+'/search?query='+encodeURIComponent(title+' full episode')} target="_blank" rel="noreferrer"><span>{title}</span><strong>Find episodes ↗</strong></a>)}
+          </div>)}
+        </div>
+        <small className="dangal-footnote">Regional catalogue is expanding. Full episodes are free only when the broadcaster publishes them without a paywall; some titles may require a licensed app.</small>
+      </div>
       <div className="free-platform-grid">
         <a className="free-platform" href="https://wavespb.com/" target="_blank" rel="noreferrer"><span className="free-tag">FREE</span><b>WAVES – Doordarshan</b><small>Live DD channels, classic serials aur archive programmes.</small><strong>Open WAVES ↗</strong></a>
         <a className="free-platform" href="https://play.google.com/store/apps/details?id=com.dangalplay.tv" target="_blank" rel="noreferrer"><span className="free-tag">FREE EPISODES</span><b>Dangal Play</b><small>Dangal TV ke latest episodes free; ads ya account conditions ho sakti hain.</small><strong>Install / Open ↗</strong></a>
