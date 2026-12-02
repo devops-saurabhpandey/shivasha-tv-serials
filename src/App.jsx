@@ -148,7 +148,9 @@ export default function App() {
         <div className="regional-show-grid">
           {[
             {language:'Bengali',channel:'Zee Bangla',handle:'zeebangla',shows:['Annapurnar Lokkhira','Parineeta','Kusum','Dulari','Jowar Bhanta']},
-            {language:'Kannada',channel:'Zee Kannada',handle:'zeekannada',shows:['Lakshmi Nivasa','Sri Raghavendra Mahathme']}
+            {language:'Kannada',channel:'Zee Kannada',handle:'zeekannada',shows:['Lakshmi Nivasa','Sri Raghavendra Mahathme']},
+            {language:'Tamil',channel:'Zee Tamil',handle:'zeetamil',shows:['Chinnan Siru Kiliye','Paarijatham','Samanthi','Idhayam']},
+            {language:'Telugu',channel:'Zee Telugu',handle:'zeetvtelugu',shows:['Ummadi Kutumbam','Runanubandham','Premabhishekam','Nindu Noorella Saavasam','Jagadhatri']}
           ].map(group=><div className="regional-language" key={group.channel}>
             <div className="regional-language-head"><div><span className="free-tag">{group.language}</span><b>{group.channel}</b></div><a href={'https://www.youtube.com/@'+group.handle} target="_blank" rel="noreferrer">Official channel ↗</a></div>
             {group.shows.map(title=><a className="regional-show" key={title} href={'https://www.youtube.com/@'+group.handle+'/search?query='+encodeURIComponent(title+' full episode')} target="_blank" rel="noreferrer"><span>{title}</span><strong>Find episodes ↗</strong></a>)}
