@@ -65,3 +65,19 @@
 .free-platform:active{transform:scale(.99)}
 .free-watch-note{font-size:11px;margin-top:14px}
 @media(min-width:760px){.free-platform-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Regional official serial catalogue */
+.dangal-shows{margin:16px 0;padding:16px;background:#211f30;border:1px solid #ffffff20;border-radius:15px}
+.dangal-shows-heading,.regional-language-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:12px}
+.dangal-shows-heading a,.regional-language-head a{color:#e6b77f;text-decoration:none;font-size:10px;white-space:nowrap}
+.dangal-shows-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.dangal-show-link,.regional-show{display:flex;flex-direction:column;gap:7px;padding:12px;background:#ffffff08;border:1px solid #ffffff14;border-radius:10px;color:#f7f5f2;text-decoration:none}
+.dangal-show-link b{font-size:12px}.dangal-show-link small{font-size:10px;color:#aaa8b5}.dangal-show-link strong,.regional-show strong{font-size:10px;color:#e6b77f}
+.dangal-footnote{display:block;margin-top:12px;color:#9996a7;font-size:9px;line-height:1.5}
+.regional-free{margin:18px 0;padding:15px;background:#1d1c2a;border:1px solid #ffffff20;border-radius:14px}
+.regional-shows-heading{font-size:12px}.regional-show-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.regional-language{padding:12px;background:#ffffff07;border:1px solid #ffffff14;border-radius:11px}
+.regional-language-head>div{display:flex;flex-direction:column;gap:6px}.regional-language-head b{font-size:12px}
+.regional-show{flex-direction:row;justify-content:space-between;align-items:center;margin-top:7px;font-size:10px}
+.regional-show strong{white-space:nowrap}
+@media(max-width:480px){.dangal-shows-grid,.regional-show-grid{grid-template-columns:1fr}.dangal-shows-heading,.regional-language-head{align-items:flex-start;flex-wrap:wrap}}
