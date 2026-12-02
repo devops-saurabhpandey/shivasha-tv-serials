@@ -150,7 +150,10 @@ export default function App() {
             {language:'Bengali',channel:'Zee Bangla',handle:'zeebangla',shows:['Annapurnar Lokkhira','Parineeta','Kusum','Dulari','Jowar Bhanta']},
             {language:'Kannada',channel:'Zee Kannada',handle:'zeekannada',shows:['Lakshmi Nivasa','Sri Raghavendra Mahathme']},
             {language:'Tamil',channel:'Zee Tamil',handle:'zeetamil',shows:['Chinnan Siru Kiliye','Paarijatham','Samanthi','Idhayam']},
-            {language:'Telugu',channel:'Zee Telugu',handle:'zeetvtelugu',shows:['Ummadi Kutumbam','Runanubandham','Premabhishekam','Nindu Noorella Saavasam','Jagadhatri']}
+            {language:'Telugu',channel:'Zee Telugu',handle:'zeetvtelugu',shows:['Ummadi Kutumbam','Runanubandham','Premabhishekam','Nindu Noorella Saavasam','Jagadhatri']},
+            {language:'Marathi',channel:'Zee Marathi',handle:'zeemarathi',shows:['Sanai Chaughade','Veen Doghatli Hi Tutena','Taarini','Mazhi Tuzhi Reshimgaath','Ratris Khel Chale']},
+            {language:'Odia',channel:'Zee Sarthak',handle:'zsarthaktv',shows:['Suna Jhia','Tu Khara Mun Chhai','Bhagya Rekha','Tuma Bina','Madhura Sansar']},
+            {language:'Malayalam',channel:'Zee Keralam',handle:'zeekeralam',shows:['Durga','Kanmashi','Valyettan','Chembarathi','Krishnagadha']}
           ].map(group=><div className="regional-language" key={group.channel}>
             <div className="regional-language-head"><div><span className="free-tag">{group.language}</span><b>{group.channel}</b></div><a href={'https://www.youtube.com/@'+group.handle} target="_blank" rel="noreferrer">Official channel ↗</a></div>
             {group.shows.map(title=><a className="regional-show" key={title} href={'https://www.youtube.com/@'+group.handle+'/search?query='+encodeURIComponent(title+' full episode')} target="_blank" rel="noreferrer"><span>{title}</span><strong>Find episodes ↗</strong></a>)}
