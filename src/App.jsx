@@ -156,7 +156,10 @@ export default function App() {
             {language:'Malayalam',channel:'Zee Keralam',handle:'zeekeralam',shows:['Durga','Kanmashi','Valyettan','Chembarathi','Krishnagadha']},
             {language:'Punjabi',channel:'Zee Punjabi',handle:'punjabizee',shows:['Shivika','Dilan De Rishtey','Heer Tey Tedhi Kheer','Sehajveer','Dheeyan Meriyan']},
             {language:'Gujarati',channel:'Colors Gujarati',handle:'colorsgujarati',shows:['Kanku - Rang Paarko','Moti Baa Ni Nani Vahu','Manmelo','Rangai Jaane Rang Ma','Daily Jalso']},
-            {language:'Assamese',channel:'Rang TV',handle:'rangtv',shows:['Ardhangini','Bristi','Akashi Ganga','Puwati Tora','Phut Gadhuli']}
+            {language:'Assamese',channel:'Rang TV',handle:'rangtv',shows:['Ardhangini','Bristi','Akashi Ganga','Puwati Tora','Phut Gadhuli']},
+            {language:'Bhojpuri',channel:'Tilak Bhojpuri',handle:'tilak-bhojpuri',shows:['Ramayan (Bhojpuri)','Shri Krishna (Bhojpuri)']},
+            {language:'Kashmiri',channel:'DD Kashir',handle:'DDKashirchannel',shows:['Voubal-E-Jaan','Deke Bude','Kus Bani Koshur Karorpaet']},
+            {language:'Haryanvi',channel:'Chaupal Haryanvi',handle:'ChaupalHaryanviOTT',shows:['Bhai Sahab','Zalimpur','Kchhadhari','Bahu Kale Ki','Haryana Kesari']}
           ].map(group=><div className="regional-language" key={group.channel}>
             <div className="regional-language-head"><div><span className="free-tag">{group.language}</span><b>{group.channel}</b></div><a href={'https://www.youtube.com/@'+group.handle} target="_blank" rel="noreferrer">Official channel ↗</a></div>
             {group.shows.map(title=><a className="regional-show" key={title} href={'https://www.youtube.com/@'+group.handle+'/search?query='+encodeURIComponent(title+' full episode')} target="_blank" rel="noreferrer"><span>{title}</span><strong>Find episodes ↗</strong></a>)}
