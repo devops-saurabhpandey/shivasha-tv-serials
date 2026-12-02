@@ -24,7 +24,7 @@ export default function App() {
   const [episodes,setEpisodes] = useState([]);
   const [episodesLoading,setEpisodesLoading] = useState(false);
   const [retryCount,setRetryCount] = useState(0);
-  const [ftaPlayerOpen,setFtaPlayerOpen] = useState(false);
+  const [ftaSelected,setFtaSelected] = useState('');
   const [ftaCategory,setFtaCategory] = useState('All channels');
 
   useEffect(()=>{ try{localStorage.setItem('shivasha-tv-saved',JSON.stringify(saved))}catch{} },[saved]);
@@ -97,39 +97,22 @@ export default function App() {
     <div className="search"><Search size={19}/><input value={query} onChange={e=>{setQuery(e.target.value);setPage(0)}} placeholder="Search any serial, country or show title..."/><kbd>GLOBAL</kbd></div>
     <nav className="tabs">{['Explore','India','Saved'].map(t=><button className={(t==='India'?indiaMode:!indiaMode&&tab===t)?'active':''} onClick={()=>{setIndiaMode(t==='India');setTab(t==='India'?'Explore':t);setPage(0);setQuery('');setCountry('All countries')}} key={t}>{t==='Explore'?<Film size={16}/>:t==='India'?<span>🇮🇳</span>:<Bookmark size={16}/>} {t}</button>)}</nav>
     <section className="fta-live">
-      <div className="section-head"><div><small>OFFICIAL FREE-TO-AIR • PRASAR BHARATI</small><h2>Free live TV channels</h2></div><span className="count">Official</span></div>
-      <p>Browse Doordarshan national and regional channels. Tap “Open live TV” to load the broadcaster’s official live-TV page, then choose a channel there. Live streams are supplied by Prasar Bharati; playback may vary by region and network.</p>
+      <div className="section-head"><div><small>OFFICIAL FREE-TO-AIR DIRECTORY</small><h2>Free live TV channels</h2></div><span className="count">35 DD channels</span></div>
+      <p>Choose a channel, then open the official WAVES platform and search its exact name. Shivasha does not embed a broken player or pretend that a channel is playing when no verified public stream URL is available.</p>
       <div className="fta-channel-filters">{['All channels','National','Regional'].map(x=><button key={x} className={ftaCategory===x?'selected':''} onClick={()=>setFtaCategory(x)}>{x}</button>)}</div>
       <div className="fta-channel-grid">{[
-        {name:'DD National',group:'National',lang:'Hindi'},
-        {name:'DD News',group:'National',lang:'Hindi'},
-        {name:'DD Sports',group:'National',lang:'Sports'},
-        {name:'DD Bharati',group:'National',lang:'Culture'},
-        {name:'DD Urdu',group:'National',lang:'Urdu'},
-        {name:'DD Kisan',group:'National',lang:'Hindi'},
-        {name:'DD Uttar Pradesh',group:'Regional',lang:'Hindi'},
-        {name:'DD Bihar',group:'Regional',lang:'Hindi'},
-        {name:'DD Madhya Pradesh',group:'Regional',lang:'Hindi'},
-        {name:'DD Rajasthan',group:'Regional',lang:'Hindi'},
-        {name:'DD Bangla',group:'Regional',lang:'Bengali'},
-        {name:'DD Tamil',group:'Regional',lang:'Tamil'},
-        {name:'DD Malayalam',group:'Regional',lang:'Malayalam'},
-        {name:'DD Saptagiri',group:'Regional',lang:'Telugu'},
-        {name:'DD Yadagiri',group:'Regional',lang:'Telugu'},
-        {name:'DD Chandana',group:'Regional',lang:'Kannada'},
-        {name:'DD Sahyadri',group:'Regional',lang:'Marathi'},
-        {name:'DD Girnar',group:'Regional',lang:'Gujarati'},
-        {name:'DD Punjabi',group:'Regional',lang:'Punjabi'},
-        {name:'DD Kashir',group:'Regional',lang:'Kashmiri'},
-        {name:'DD Assam',group:'Regional',lang:'Assamese'},
-        {name:'DD Arunprabha',group:'Regional',lang:'North-East'},
-        {name:'DD Odisha',group:'Regional',lang:'Odia'}
-      ].filter(ch=>ftaCategory==='All channels'||ch.group===ftaCategory).map(ch=><div className="fta-channel" key={ch.name}><div><b>{ch.name}</b><small>{ch.lang} • {ch.group}</small></div><button onClick={()=>setFtaPlayerOpen(true)}><Play size={13} fill="currentColor"/> Watch</button></div>)}</div>
+        {name:'DD National',group:'National',lang:'Hindi'},{name:'DD News',group:'National',lang:'Hindi'},{name:'DD Sports',group:'National',lang:'Sports'},{name:'DD Bharati',group:'National',lang:'Culture'},{name:'DD Urdu',group:'National',lang:'Urdu'},{name:'DD Kisan',group:'National',lang:'Hindi'},
+        {name:'DD Uttar Pradesh',group:'Regional',lang:'Hindi'},{name:'DD Bihar',group:'Regional',lang:'Hindi'},{name:'DD Madhya Pradesh',group:'Regional',lang:'Hindi'},{name:'DD Rajasthan',group:'Regional',lang:'Hindi'},{name:'DD Uttarakhand',group:'Regional',lang:'Hindi'},{name:'DD Jharkhand',group:'Regional',lang:'Hindi'},{name:'DD Chhattisgarh',group:'Regional',lang:'Hindi'},
+        {name:'DD Bangla',group:'Regional',lang:'Bengali'},{name:'DD Tamil',group:'Regional',lang:'Tamil'},{name:'DD Malayalam',group:'Regional',lang:'Malayalam'},{name:'DD Saptagiri',group:'Regional',lang:'Telugu'},{name:'DD Yadagiri',group:'Regional',lang:'Telugu'},{name:'DD Chandana',group:'Regional',lang:'Kannada'},{name:'DD Sahyadri',group:'Regional',lang:'Marathi'},{name:'DD Girnar',group:'Regional',lang:'Gujarati'},{name:'DD Punjabi',group:'Regional',lang:'Punjabi'},{name:'DD Kashir',group:'Regional',lang:'Kashmiri'},{name:'DD Assam',group:'Regional',lang:'Assamese'},{name:'DD Arunprabha',group:'Regional',lang:'North-East'},{name:'DD Odisha',group:'Regional',lang:'Odia'},{name:'DD Tripura',group:'Regional',lang:'Bengali / Kokborok'},
+        {name:'DD Goa',group:'Regional',lang:'Konkani'},{name:'DD Haryana',group:'Regional',lang:'Haryanvi'},{name:'DD Manipur',group:'Regional',lang:'Manipuri'},{name:'DD Meghalaya',group:'Regional',lang:'Khasi / Garo'},{name:'DD Mizoram',group:'Regional',lang:'Mizo'},{name:'DD Nagaland',group:'Regional',lang:'English / Naga languages'}
+      ].filter(ch=>ftaCategory==='All channels'||ch.group===ftaCategory).map(ch=><div className="fta-channel" key={ch.name}><div><b>{ch.name}</b><small>{ch.lang} • {ch.group}</small></div><a className="fta-watch-link" href="https://www.wavespb.com/" target="_blank" rel="noreferrer" onClick={()=>setFtaSelected(ch.name)}>Find on WAVES ↗</a></div>)}</div>
+      {ftaSelected&&<div className="fta-player"><b>{ftaSelected}</b><p>WAVES khulne ke baad Live TV section mein <strong>{ftaSelected}</strong> search/select karein. Channel ki availability region aur platform par depend karti hai.</p><a className="primary-link" href="https://www.wavespb.com/" target="_blank" rel="noreferrer">Open official WAVES <ExternalLink size={14}/></a></div>}
       <div className="fta-actions">
-        <button className="primary-link" onClick={()=>setFtaPlayerOpen(v=>!v)}><Play size={16} fill="currentColor"/> {ftaPlayerOpen?'Close live TV':'Open official live TV'} </button>
-        <a className="secondary-link" href="https://wavespb.com/" target="_blank" rel="noreferrer">Free serials & archive on WAVES <ExternalLink size={14}/></a>
+        <a className="primary-link" href="https://www.wavespb.com/" target="_blank" rel="noreferrer"><Play size={16} fill="currentColor"/> Open WAVES Live TV</a>
+        <a className="secondary-link" href="https://prasarbharati.gov.in/en/dd-channels/" target="_blank" rel="noreferrer">Official DD channel directory <ExternalLink size={14}/></a>
+        <a className="secondary-link" href="https://prasarbharati.gov.in/wp-content/uploads/2026/11/List-of-channel-on-DD_Free_Dish_channels-as-on-01-11-2026.pdf" target="_blank" rel="noreferrer">DD Free Dish channel list <ExternalLink size={14}/></a>
       </div>
-      {ftaPlayerOpen&&<div className="fta-player"><div className="fta-player-head"><b>Prasar Bharati official live TV</b><a href="https://prasarbharati.gov.in/en/live-tv/" target="_blank" rel="noreferrer">Open separately <ExternalLink size={13}/></a></div><iframe title="Prasar Bharati official live TV" src="https://prasarbharati.gov.in/en/live-tv/" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowFullScreen loading="lazy"/><p>If the broadcaster blocks embedded playback, use “Open separately” above. Shivasha does not relay or host the stream.</p></div>}
+      <p className="dangal-footnote">Important: DD Free Dish is free satellite TV, not an internet stream. For phone streaming use official WAVES; some channels may require sign-in or may be unavailable in certain regions.</p>
     </section>
     <section className="free-watch">
       <div className="section-head"><div><small>NO PAID SUBSCRIPTION REQUIRED</small><h2>Watch free serials</h2></div><span className="count">Free / ad-supported</span></div>
